@@ -1,0 +1,1658 @@
+<!doctype html>
+<!-- Hallmark · macrostructure: Catalogue · tone: technical-austere
+     theme: custom (dark / italic-serif / warm-amber) · design-system: design.md
+     note: infra project, no product screenshot, hero mirrors huffman-compressor's
+           image-less variant. Reuses whats-next-please.html section/class pattern.
+     pre-emit critique: P5 H4 E5 S5 R5 V4 -->
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Letting AI clients work on cases: an MCP server with OAuth 2.0 and Dynamic Client Registration, by Sibt-e-Ali Baqar."
+    />
+    <title>AI Connector (MCP + OAuth 2.0): Case Study · Sibt-e-Ali Baqar</title>
+
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="../images/favicon-96x96.png"
+      sizes="96x96"
+      type="image/png"
+    />
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="../projects.css" />
+
+    <style>
+      /* ── case study page: identity-infra ──────────────────────────────
+       Macrostructure: Catalogue
+       Each section is a named entry in a sequential technical document.
+       Sections alternate between full-width prose and constrained two-
+       column layouts. Terminal blocks and log entries are the signature
+       visual elements: monospace keys, amber highlights, dark surfaces.
+    ─────────────────────────────────────────────────────────────────── */
+
+      @media (prefers-reduced-motion: reduce) {
+        .cs-back,
+        .cs-meta-item__link,
+        .cs-hero__gh-link,
+        .cs-cta__link,
+        .footer__nav a {
+          transition: none;
+        }
+      }
+
+      /* ── hero (image-less variant) ────────────────────────────────── */
+      .cs-hero {
+        position: relative;
+        padding-block: var(--space-3xl) var(--space-2xl);
+        border-top: none;
+      }
+
+      .cs-back {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-3);
+        text-decoration: none;
+        margin-bottom: var(--space-2xl);
+        transition: color var(--dur-short) var(--ease-out);
+        letter-spacing: 0.02em;
+      }
+      .cs-back:hover {
+        color: var(--color-ink-2);
+      }
+      .cs-back:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      .cs-hero__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: var(--space-sm);
+      }
+    .cs-hero__icon {
+      width: 1.1em;
+      height: 1.1em;
+      stroke-width: 2.25;
+      flex-shrink: 0;
+    }
+
+      .cs-hero__title {
+        font-family: var(--font-display);
+        font-size: var(--text-display);
+        font-weight: 400;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+        margin-bottom: var(--space-lg);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+
+      .cs-hero__impact {
+        font-family: var(--font-body);
+        font-size: var(--text-md);
+        color: var(--color-ink-2);
+        line-height: 1.55;
+        max-width: 56ch;
+        margin-bottom: var(--space-2xl);
+      }
+
+      .cs-hero__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-lg) var(--space-2xl);
+        padding-top: var(--space-lg);
+        border-top: var(--rule-hairline);
+      }
+
+      .cs-meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+      }
+
+      .cs-meta-item__key {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-ink-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .cs-meta-item__val {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+      }
+
+      .cs-meta-item__val a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color var(--dur-short) var(--ease-out);
+      }
+      .cs-meta-item__val a:hover {
+        color: var(--color-ink);
+      }
+
+      .cs-hero__gh-link {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color var(--dur-short) var(--ease-out);
+      }
+      .cs-hero__gh-link:hover {
+        color: var(--color-ink);
+      }
+      .cs-hero__gh-link:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    /* ── section banding + wave dividers ───────────────────────────────
+       alternating mint/cream bands, wave-mask boundary instead of a hard
+       hairline — same technique as index.html / asia-builders.html. */
+    .cs-screenshots,
+    .cs-s,
+    .cs-cta {
+      position: relative;
+      background-color: var(--color-paper);
+    }
+    .cs-band--alt {
+      background-color: var(--color-paper-alt);
+    }
+    .cs-screenshots::before,
+    .cs-s::before,
+    .cs-cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      transform: translateY(-99%);
+      background-color: inherit;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C150,110 350,10 600,60 C850,110 1050,10 1200,60 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C150,110 350,10 600,60 C850,110 1050,10 1200,60 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce), (max-width: 413px) {
+      .cs-screenshots::before,
+      .cs-s::before,
+      .cs-cta::before {
+        display: none;
+      }
+    }
+
+
+
+      /* ── content sections ──────────────────────────────────────────── */
+      .cs-s {
+        padding-block: var(--space-3xl);
+      }
+
+      .cs-s__kicker {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-accent-dim);
+        letter-spacing: 0.06em;
+        margin-bottom: var(--space-sm);
+      }
+
+      .cs-s__heading {
+        font-family: var(--font-display);
+        font-size: var(--text-display-s);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.015em;
+        color: var(--color-ink);
+        margin-bottom: var(--space-xl);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+
+      .cs-s__body {
+        max-width: 68ch;
+      }
+
+      .cs-s__body p {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        color: var(--color-ink-2);
+        line-height: 1.7;
+      }
+      .cs-s__body p + p {
+        margin-top: var(--space-md);
+      }
+
+      .cs-s__body a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color var(--dur-short) var(--ease-out);
+      }
+      .cs-s__body a:hover {
+        color: var(--color-ink);
+      }
+
+      .cs-s__intro {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        color: var(--color-ink-3);
+        margin-bottom: var(--space-xl);
+        font-style: italic;
+      }
+
+      /* ── requirements list ─────────────────────────────────────────── */
+      .req-list {
+        list-style: none;
+        counter-reset: req;
+      }
+
+      .req-item {
+        display: grid;
+        grid-template-columns: var(--space-xl) 1fr;
+        gap: var(--space-md);
+        padding-block: var(--space-lg);
+        border-top: 1px solid var(--color-rule);
+        counter-increment: req;
+        align-items: start;
+      }
+
+      .req-item::before {
+        content: "0" counter(req);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-ink-3);
+        padding-top: 3px;
+      }
+
+      .req-item__q {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        color: var(--color-ink);
+        font-weight: 500;
+        margin-bottom: var(--space-xs);
+        line-height: 1.4;
+      }
+
+      .req-item__a {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        line-height: 1.6;
+      }
+
+      .req-item__a code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--color-accent);
+        background: var(--color-paper-2);
+        padding: 0.1em 0.35em;
+        border-radius: 2px;
+      }
+
+      /* ── architecture diagram ──────────────────────────────────────── */
+      .diagram-figure {
+        margin: 0 0 var(--space-xl);
+        background: var(--color-paper-2);
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-card);
+        padding: var(--space-md);
+      }
+
+      .diagram-scroll {
+        overflow-x: auto;
+      }
+
+      .diagram-figure svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-width: 900px;
+      }
+
+      .diagram-figure figcaption {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-ink-3);
+        line-height: 1.6;
+        margin-top: var(--space-md);
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--color-rule);
+        max-width: 80ch;
+      }
+
+      .diagram-figure figcaption code {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        color: var(--color-accent);
+        background: var(--color-paper);
+        padding: 0.1em 0.35em;
+        border-radius: 2px;
+      }
+
+      .diagram-notes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: var(--space-md);
+      }
+
+      .diagram-note {
+        border-left: 3px solid var(--color-danger);
+        background: color-mix(in oklch, var(--color-danger) 8%, transparent);
+        padding: var(--space-sm) var(--space-md);
+        border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      }
+
+      .diagram-note.is-ok {
+        border-left-color: var(--color-terminal);
+        background: color-mix(in oklch, var(--color-terminal) 8%, transparent);
+      }
+
+      .diagram-note__label {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--color-danger);
+        margin-bottom: var(--space-3xs);
+      }
+      .diagram-note.is-ok .diagram-note__label {
+        color: var(--color-terminal);
+      }
+
+      .diagram-note__body {
+        font-family: var(--font-body);
+        font-size: var(--text-reading-sm);
+        color: var(--color-ink-2);
+        line-height: 1.55;
+        margin: 0;
+      }
+
+      .diagram-note__body code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--color-accent);
+        background: var(--color-paper-2);
+        padding: 0.1em 0.3em;
+        border-radius: 2px;
+      }
+
+      .n-box {
+        fill: var(--color-paper);
+        stroke: var(--color-ink-2);
+        stroke-width: 1.5;
+      }
+      .n-box--accent {
+        fill: color-mix(in oklch, var(--color-accent) 14%, var(--color-paper));
+        stroke: var(--color-accent);
+        stroke-width: 2;
+      }
+      .n-box--danger {
+        fill: color-mix(in oklch, var(--color-danger) 10%, var(--color-paper));
+        stroke: var(--color-danger);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 4;
+      }
+      .n-title {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        fill: var(--color-ink);
+        font-weight: 600;
+      }
+      .n-sub {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        fill: var(--color-ink-3);
+      }
+      .e-line {
+        stroke: var(--color-ink-2);
+        stroke-width: 1.4;
+        fill: none;
+      }
+      .e-line--danger {
+        stroke: var(--color-danger);
+      }
+      .e-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        fill: var(--color-ink-2);
+      }
+      .e-label--danger {
+        fill: var(--color-danger);
+      }
+      .group-label {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        fill: var(--color-ink-3);
+        text-transform: uppercase;
+      }
+
+      /* ── architecture decision blocks ──────────────────────────────── */
+      .arch-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      .arch-block {
+        background: var(--color-card);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+
+      .arch-block__header {
+        display: flex;
+        gap: var(--space-md);
+        align-items: baseline;
+        padding: var(--space-sm) var(--space-lg);
+        border-bottom: 1px solid var(--color-rule);
+        background: var(--color-paper-3);
+      }
+
+      .arch-block__num {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-accent);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .arch-block__name {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        overflow-wrap: anywhere;
+      }
+
+      .arch-rows {
+        padding: var(--space-md) var(--space-lg);
+      }
+
+      .arch-row {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: var(--space-sm) var(--space-lg);
+        padding-block: var(--space-xs);
+      }
+
+      .arch-row + .arch-row {
+        border-top: 1px solid var(--color-rule);
+      }
+
+      .arch-row__key {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding-top: 3px;
+        white-space: nowrap;
+      }
+
+      .arch-row__key--decision {
+        color: var(--color-terminal);
+      }
+      .arch-row__key--why {
+        color: var(--color-ink-3);
+      }
+      .arch-row__key--rejected {
+        color: var(--color-danger);
+      }
+
+      .arch-row__val {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink);
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .arch-row__val code {
+        color: var(--color-accent);
+        background: var(--color-paper);
+        padding: 0.1em 0.3em;
+        border-radius: 2px;
+        font-size: 0.9em;
+      }
+
+      .arch-row__val.is-why {
+        color: var(--color-ink-2);
+      }
+
+      .arch-row__val.is-rejected {
+        color: var(--color-ink-3);
+        text-decoration-color: color-mix(
+          in oklch,
+          var(--color-danger) 40%,
+          transparent
+        );
+      }
+
+      /* ── problems / log entries ─────────────────────────────────────── */
+      .log-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .log-entry {
+        padding-block: var(--space-xl);
+        border-top: 1px solid var(--color-rule);
+      }
+
+      .log-entry__title {
+        font-family: var(--font-mono);
+        font-size: var(--text-base);
+        color: var(--color-ink);
+        margin-bottom: var(--space-md);
+        overflow-wrap: anywhere;
+      }
+
+      .log-entry__title::before {
+        content: "$ ";
+        color: var(--color-accent);
+      }
+
+      .log-rows {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+
+      .log-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: var(--space-sm);
+        align-items: start;
+      }
+
+      .log-row__key {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding-top: 3px;
+      }
+      .log-row__key--symptom {
+        color: oklch(70% 0.17 42);
+      } /* muted amber-orange */
+      .log-row__key--cause {
+        color: var(--color-ink-3);
+      }
+      .log-row__key--fix {
+        color: var(--color-terminal);
+      }
+      .log-row__key--arc {
+        color: var(--color-accent);
+      }
+
+      .log-row__val {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        line-height: 1.6;
+      }
+
+      .log-row__val code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--color-accent);
+        background: var(--color-paper-2);
+        padding: 0.1em 0.35em;
+        border-radius: 2px;
+      }
+
+      /* ── what shipped: grouped feature grid ───────────────────────── */
+      .shipped-groups {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xl);
+      }
+
+      .shipped-group__heading {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-accent-dim);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-xs);
+        border-bottom: 1px solid var(--color-rule);
+      }
+
+      .shipped-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md) var(--space-2xl);
+      }
+
+      .shipped-item {
+        padding-block: var(--space-sm);
+        border-top: 1px solid var(--color-rule);
+      }
+
+      .shipped-item__name {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        font-weight: 500;
+        color: var(--color-ink);
+        margin-bottom: var(--space-3xs);
+        line-height: 1.3;
+      }
+
+      .shipped-item__desc {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        color: var(--color-ink-3);
+        line-height: 1.55;
+      }
+
+      .shipped-item__desc code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--color-accent-dim);
+      }
+
+      /* ── retrospective / open concerns ───────────────────────────────── */
+      .retro__body {
+        font-family: var(--font-display);
+        font-size: var(--text-lg);
+        font-weight: 400;
+        color: var(--color-ink-2);
+        line-height: 1.5;
+        max-width: 58ch;
+      }
+
+      .retro__body + .retro__body {
+        margin-top: var(--space-lg);
+      }
+
+      .retro__lede {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        color: var(--color-ink-3);
+        line-height: 1.7;
+        max-width: 68ch;
+        margin-bottom: var(--space-xl);
+      }
+
+      .concern-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      .concern-block {
+        background: var(--color-paper-2);
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+      }
+
+      .concern-block__header {
+        display: flex;
+        gap: var(--space-md);
+        align-items: baseline;
+        justify-content: space-between;
+        padding: var(--space-sm) var(--space-lg);
+        border-bottom: 1px solid var(--color-rule);
+        background: var(--color-paper-3);
+      }
+
+      .concern-block__name {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        overflow-wrap: anywhere;
+      }
+
+      .concern-block__tag {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding: 0.15em 0.55em;
+        border-radius: 3px;
+      }
+      .concern-block__tag--deliberate {
+        color: var(--color-terminal);
+        background: color-mix(in oklch, var(--color-terminal) 12%, transparent);
+      }
+      .concern-block__tag--unfinished {
+        color: var(--color-danger);
+        background: color-mix(in oklch, var(--color-danger) 12%, transparent);
+      }
+
+      .concern-rows {
+        padding: var(--space-md) var(--space-lg);
+      }
+
+      .concern-row {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: var(--space-sm) var(--space-lg);
+        padding-block: var(--space-xs);
+      }
+
+      .concern-row + .concern-row {
+        border-top: 1px solid var(--color-rule);
+      }
+
+      .concern-row__key {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding-top: 3px;
+        white-space: nowrap;
+        color: var(--color-ink-3);
+      }
+
+      .concern-row__val {
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        line-height: 1.6;
+      }
+
+      .concern-row__val code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--color-accent);
+        background: var(--color-paper);
+        padding: 0.1em 0.35em;
+        border-radius: 2px;
+      }
+
+      /* ── CTA ───────────────────────────────────────────────────────── */
+      .cs-cta {
+        padding-block: var(--space-3xl);
+      }
+
+      .cs-cta__statement {
+        font-family: var(--font-display);
+        font-size: var(--text-display-s);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.015em;
+        color: var(--color-ink);
+        margin-bottom: var(--space-xl);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+
+      .cs-cta__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: center;
+      }
+
+      .cs-cta__link {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        text-decoration: none;
+        border: 1px solid var(--color-rule);
+        padding: var(--space-xs) var(--space-md);
+        border-radius: var(--radius-pill);
+        transition:
+          color var(--dur-short) var(--ease-out),
+          border-color var(--dur-short) var(--ease-out),
+          background-color var(--dur-short) var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+      .cs-cta__link:hover {
+        color: var(--color-ink);
+        border-color: var(--color-ink-2);
+      }
+    .cs-cta__link:active {
+      transform: scale(0.97);
+    }
+      .cs-cta__link:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+      }
+      .cs-cta__link.is-primary {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        border-color: var(--color-accent);
+        font-weight: 500;
+      }
+      .cs-cta__link.is-primary:hover {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-paper);
+      }
+
+      /* ── footer (extended from index.css) ─────────────────────────── */
+      .site-footer {
+        border-top: var(--rule-hairline);
+        padding-block: var(--space-xl);
+      }
+
+      .footer__line {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-3);
+        margin-bottom: var(--space-sm);
+      }
+
+      .footer__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: center;
+      }
+
+      .footer__nav a {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-3);
+        text-decoration: none;
+        transition: color var(--dur-short) var(--ease-out);
+      }
+      .footer__nav a:hover {
+        color: var(--color-ink-2);
+      }
+      .footer__nav a:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      .footer__copy {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--color-ink-3);
+        margin-left: auto;
+      }
+
+      /* ── responsive ────────────────────────────────────────────────── */
+      @media (max-width: 768px) {
+        .shipped-list {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .arch-row {
+          grid-template-columns: 70px 1fr;
+        }
+
+        .log-row {
+          grid-template-columns: 90px 1fr;
+        }
+
+        .concern-row {
+          grid-template-columns: 100px 1fr;
+        }
+
+        .req-item {
+          grid-template-columns: var(--space-lg) 1fr;
+        }
+      }
+
+      @media (max-width: 414px) {
+        .cs-hero__meta {
+          gap: var(--space-md) var(--space-lg);
+        }
+
+        .arch-row {
+          grid-template-columns: 1fr;
+          gap: var(--space-3xs);
+        }
+
+        .arch-row__key {
+          padding-top: 0;
+        }
+
+        .log-row {
+          grid-template-columns: 1fr;
+          gap: var(--space-3xs);
+        }
+
+        .concern-row {
+          grid-template-columns: 1fr;
+          gap: var(--space-3xs);
+        }
+
+        .concern-block__header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-xs);
+        }
+      }
+
+      @media (max-width: 375px) {
+        .cs-cta__links {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+
+    <link
+      rel="canonical"
+      href="https://sibteali-portfolio.vercel.app/projects/coastal-mcp"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Syed Sibt-e-Ali Baqar" />
+    <meta
+      property="og:title"
+      content="AI Connector (MCP + OAuth 2.0): Case Study · Sibt-e-Ali Baqar"
+    />
+    <meta
+      property="og:description"
+      content="Letting AI clients work on cases: an MCP server with OAuth 2.0 and Dynamic Client Registration, by Sibt-e-Ali Baqar."
+    />
+    <meta
+      property="og:url"
+      content="https://sibteali-portfolio.vercel.app/projects/coastal-mcp"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="AI Connector (MCP + OAuth 2.0): Case Study · Sibt-e-Ali Baqar"
+    />
+    <meta
+      name="twitter:description"
+      content="Letting AI clients work on cases: an MCP server with OAuth 2.0 and Dynamic Client Registration, by Sibt-e-Ali Baqar."
+    />
+  </head>
+
+    <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-brand" href="/">
+          <span class="nav-brand__mark" aria-hidden="true">SB</span>
+          <span class="nav-brand__text">
+            <span class="nav-brand__name">Sibt-e-Ali</span>
+            <span class="nav-brand__role">Software Engineer</span>
+          </span>
+        </a>
+        <div class="nav-right">
+          <a
+            class="nav-cta"
+            href="https://calendly.com/sibteali786/new-meeting"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Book a call<span class="nav-cta__arrow" aria-hidden="true">&#8594;</span></a
+          >
+          <button
+            class="theme-toggle"
+            aria-label="Toggle light and dark theme"
+            aria-pressed="false"
+          >
+            <span
+              class="theme-toggle__icon theme-toggle__icon--sun"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="theme-toggle__icon theme-toggle__icon--moon"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav-toggle__bar" aria-hidden="true"></span><span class="nav-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+      <nav class="nav-menu" id="nav-menu" aria-label="Site pages">
+        <a href="/about.html">About</a>
+        <a href="/projects.html" aria-current="page">Projects</a>
+        <a href="/contact.html">Contact</a>
+        <a
+          href="/Sibteali-Baqar-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Résumé &#8599;</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ── hero ─────────────────────────────────────────────────── -->
+      <section class="cs-hero" aria-labelledby="cs-title">
+        <div class="container">
+          <a class="cs-back" href="/projects.html">&#8592; Projects</a>
+
+          <p class="cs-hero__label" aria-hidden="true">
+            <svg class="cs-hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            AI Integrations &#183; OAuth 2.0
+          </p>
+
+          <h1 class="cs-hero__title" id="cs-title">
+            Letting AI clients<br />work on cases
+          </h1>
+
+          <p class="cs-hero__impact">
+            An MCP server with OAuth 2.0 and Dynamic Client Registration that
+            lets Claude, ChatGPT, Gemini and Grok work with case data inside a
+            four-brand legal research platform, while partner apps get access
+            without long-lived API keys.
+          </p>
+
+          <p class="cs-hero__role">
+            <span class="cs-meta-item__key">Role</span>
+            <span class="cs-meta-item__val">Senior Software Engineer &#183; Apex Research &#183; Nov&#8211;Dec 2026</span>
+          </p>
+
+          <ul class="cs-stack" aria-label="Tech stack">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>Prisma</li>
+            <li>PostgreSQL</li>
+            <li>oidc-provider</li>
+            <li>MCP SDK</li>
+            <li>AWS ECS/Fargate</li>
+            <li>Terraform</li>
+            <li>GitHub Actions</li>
+          </ul>
+
+          <div class="cs-hero__meta">
+            <div class="cs-meta-item">
+              <span class="cs-meta-item__key">Scope</span>
+              <span class="cs-meta-item__val">One MCP server &#183; four brand hosts</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-item__key">Clients</span>
+              <span class="cs-meta-item__val">Claude &#183; ChatGPT &#183; Gemini &#183; Grok</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-item__key">Status</span>
+              <span class="cs-meta-item__val">Live in production &#183; 7 Dec 2026</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-item__key">Protocols</span>
+              <span class="cs-meta-item__val">MCP 2026-07-28 &#183; 2025-era clients</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── the problem ──────────────────────────────────────────── -->
+      <section class="cs-s cs-band--alt" aria-labelledby="s-problem">
+        <div class="container">
+          <p class="cs-s__kicker">The Problem</p>
+          <h2 class="cs-s__heading" id="s-problem">
+            Work from the<br />assistant, not another tab.
+          </h2>
+          <div class="cs-s__body">
+            <p>
+              Law firms ordered policy-limit and due-diligence research through
+              four client portals and a partner API. Users wanted to do that
+              work from the AI assistant they already had open, and partner
+              platforms wanted an API connection that did not require handing
+              over long-lived API keys.
+            </p>
+            <p>
+              The platform needed one MCP server that could speak for every
+              brand, authenticate real OAuth connections, keep each firm's data
+              isolated, and let an AI client connect by pasting a URL rather
+              than asking a person to create a client ID and secret.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── architecture diagram ─────────────────────────────────── -->
+      <section class="cs-s" aria-labelledby="s-diagram">
+        <div class="container">
+          <p class="cs-s__kicker">Architecture</p>
+          <h2 class="cs-s__heading" id="s-diagram">
+            One issuer and one<br />MCP host per brand.
+          </h2>
+
+          <figure class="diagram-figure">
+            <div class="diagram-scroll">
+              <svg
+                viewBox="0 0 1160 560"
+                role="img"
+                aria-label="Diagram of the MCP and OAuth architecture: an AI client discovers the authorization server and registers through Dynamic Client Registration, gets a token after consent with PKCE, calls the per-brand MCP server with the bearer token. The MCP server checks the token through introspection and exchanges it for a short-lived API token, then calls the tenant-scoped partner API, which reads and writes PostgreSQL and S3."
+              >
+                <defs>
+                  <marker id="mcp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--color-ink-2)"></path>
+                  </marker>
+                  <marker id="mcp-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--color-accent)"></path>
+                  </marker>
+                </defs>
+
+                <text class="group-label" x="40" y="40">one discovery document, registration endpoint, issuer and MCP host per brand</text>
+
+                <!-- AI client -->
+                <rect class="n-box" x="20" y="230" width="170" height="86" rx="8"></rect>
+                <text class="n-title" x="105" y="260" text-anchor="middle">AI client</text>
+                <text class="n-sub" x="105" y="278" text-anchor="middle">Claude &#183; ChatGPT</text>
+                <text class="n-sub" x="105" y="294" text-anchor="middle">Gemini &#183; Grok</text>
+
+                <!-- authorization server -->
+                <rect class="n-box n-box--accent" x="285" y="95" width="235" height="150" rx="8"></rect>
+                <text class="n-title" x="402" y="124" text-anchor="middle">Authorization server</text>
+                <text class="n-sub" x="402" y="145" text-anchor="middle">consent with per-permission ticks</text>
+                <text class="n-sub" x="402" y="162" text-anchor="middle">PKCE &#183; tokens &#183; refresh &#183; revoke</text>
+                <text class="n-sub" x="402" y="180" text-anchor="middle">Dynamic Client Registration</text>
+                <text class="n-sub" x="402" y="197" text-anchor="middle">one issuer per brand</text>
+                <text class="n-sub" x="402" y="221" text-anchor="middle">introspection + token exchange</text>
+
+                <!-- MCP server -->
+                <rect class="n-box n-box--accent" x="585" y="215" width="235" height="120" rx="8"></rect>
+                <text class="n-title" x="702" y="245" text-anchor="middle">MCP server</text>
+                <text class="n-sub" x="702" y="265" text-anchor="middle">one deployment, per-brand host</text>
+                <text class="n-sub" x="702" y="282" text-anchor="middle">token check per request</text>
+                <text class="n-sub" x="702" y="300" text-anchor="middle">caller token never reaches API</text>
+                <text class="n-sub" x="702" y="318" text-anchor="middle">tools: read, submit, edit, files</text>
+
+                <!-- partner API -->
+                <rect class="n-box" x="880" y="195" width="245" height="110" rx="8"></rect>
+                <text class="n-title" x="1002" y="225" text-anchor="middle">Partner API /api/v1</text>
+                <text class="n-sub" x="1002" y="245" text-anchor="middle">short-lived 5-minute API token</text>
+                <text class="n-sub" x="1002" y="263" text-anchor="middle">tenant- and scope-scoped access</text>
+                <text class="n-sub" x="1002" y="281" text-anchor="middle">exact lookup &#183; short rows</text>
+
+                <!-- data -->
+                <rect class="n-box" x="880" y="405" width="245" height="90" rx="8"></rect>
+                <text class="n-title" x="1002" y="435" text-anchor="middle">PostgreSQL &#183; S3</text>
+                <text class="n-sub" x="1002" y="455" text-anchor="middle">cases &#183; files &#183; audit &#183; grants</text>
+                <text class="n-sub" x="1002" y="472" text-anchor="middle">staged uploads expire after 24 h</text>
+
+                <!-- arrows -->
+                <path class="e-line" d="M 190 265 C 228 250, 248 190, 285 165" marker-end="url(#mcp-arrow)"></path>
+                <text class="e-label" x="196" y="190" text-anchor="middle">discovery +</text>
+                <text class="e-label" x="196" y="204" text-anchor="middle">/oauth/register</text>
+
+                <path class="e-line" d="M 285 125 C 245 105, 205 170, 190 230" marker-end="url(#mcp-arrow)"></path>
+                <text class="e-label" x="220" y="112" text-anchor="middle">token after consent</text>
+
+                <path class="e-line" d="M 190 285 C 370 370, 500 345, 585 285" marker-end="url(#mcp-arrow-accent)"></path>
+                <text class="e-label" x="385" y="350" text-anchor="middle">MCP call with bearer token</text>
+
+                <path class="e-line" d="M 585 240 C 545 235, 525 225, 520 200" marker-end="url(#mcp-arrow)"></path>
+                <path class="e-line" d="M 585 270 C 555 270, 530 255, 520 235"></path>
+                <text class="e-label" x="552" y="258" text-anchor="middle">introspect</text>
+                <text class="e-label" x="552" y="272" text-anchor="middle">+ exchange</text>
+
+                <path class="e-line" d="M 820 260 C 845 250, 855 245, 880 245" marker-end="url(#mcp-arrow-accent)"></path>
+                <text class="e-label" x="850" y="232" text-anchor="middle">API token</text>
+
+                <path class="e-line" d="M 1002 305 C 1002 340, 1002 370, 1002 405" marker-end="url(#mcp-arrow)"></path>
+                <text class="e-label" x="1014" y="360" text-anchor="middle">reads and writes</text>
+              </svg>
+            </div>
+            <figcaption>
+              Every brand gets its own issuer, discovery document, registration
+              endpoint and MCP host. The server introspects each caller's token
+              against that brand's issuer and exchanges it for a short-lived
+              API token, so the agent's token never crosses into the partner
+              API.
+            </figcaption>
+          </figure>
+
+          <div class="diagram-notes">
+            <div class="diagram-note is-ok">
+              <p class="diagram-note__label">One deployment, four brands</p>
+              <p class="diagram-note__body">
+                The Host header selects the brand, its issuer, its allowed browser origins and its wording. Adding a brand is configuration, not another service.
+              </p>
+            </div>
+            <div class="diagram-note is-ok">
+              <p class="diagram-note__label">Short-lived credentials</p>
+              <p class="diagram-note__body">
+                OAuth tokens are bound to the brand and MCP resource, checked through introspection, and exchanged for 5-minute API tokens; the exchange cache keeps a token for at most 4 minutes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── key pieces and decisions ─────────────────────────────── -->
+      <section class="cs-s cs-band--alt" aria-labelledby="s-arch">
+        <div class="container">
+          <p class="cs-s__kicker">Key Pieces and Decisions</p>
+          <h2 class="cs-s__heading" id="s-arch">
+            Identity, tools and<br />operational guardrails.
+          </h2>
+
+          <div class="arch-list" role="list">
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 1: OAuth 2.0 authorization server">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-01</span>
+                <span class="arch-block__name">oauth-2-0-server-on-a-certified-library</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    One authorization server with an issuer per brand: consent with per-permission checkboxes, PKCE, access and refresh tokens, revocation, token introspection and token exchange. The hand-written token engine was replaced by a certified OIDC library behind the same public URLs.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    Partner apps and AI clients get scoped, revocable access without sharing API keys. Tokens are bound to the brand and the MCP resource (RFC 8707 audience), so a token for one brand or for the MCP server cannot be used directly on the partner API. A kill-switch runbook covers grant, app, partner and brand switches.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Keeping the hand-written OAuth engine, or letting a token work across brands and resources. The switch to the library kept our hashed tokens, token prefixes, portal-driven consent and refresh-rotation rules with 0 patches to library internals.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 2: MCP server foundation">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-02</span>
+                <span class="arch-block__name">mcp-server-foundation-two-protocol-generations-one-service</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Build the MCP server on SDK v2 and serve both protocol generations from one endpoint: 2026-07-28 through server/discover, and 2025-era clients through initialize. One stateless server is built per request; the caller's token goes through an auth boundary and never to the partner API.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    Existing and new clients can connect to the same brand host. Host-based brand routing keeps a request for one brand from being answered in another brand's name, and the auth boundary means adding OAuth later changed one module, not the tools.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    A separate deployment per brand, API-key forwarding, or a stateful transport shared between callers. The server also refuses non-JSON bodies and checks browser origins against DNS-rebinding rules.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 3: tools and safety">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-03</span>
+                <span class="arch-block__name">tools-and-safety-written-for-an-ai-reader</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Write tools cover both case kinds, editing, file attachment, answering information requests, and cancel, dispute or re-open. Cancel, dispute and re-open require a preview and the user's own words plus confirmation; writes read the case first and refuse when the case's allowed actions say no. Anything a person typed is passed as labelled JSON data, and SSN/ITIN and dates of birth are masked in every result, error and log.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    An agent has to stop at the same gates the portal shows: honest refusals, read-before-write checks, and a confirmation step before a request staff must review. Text typed by outsiders is data, not instructions, and sensitive fields stay masked even when they come back in a research report.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Letting the agent write the user's reason or dispute text, or hiding refusals behind a generic retry message. Read-only connections get a clear tool error and are told to reconnect for submit access rather than an HTTP step-up prompt.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 4: Dynamic Client Registration">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-04</span>
+                <span class="arch-block__name">dynamic-client-registration-paste-the-address-and-sign-in</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Add RFC 7591 Dynamic Client Registration at /oauth/register, built as 8 stacked PRs. Registrations accept only an exact trusted redirect list plus strict validated patterns for Gemini's per-connector addresses; clients are public only (requests for secrets or extra grants are overridden, not rejected); the consent page shows our own label by redirect host (e.g. Claude, ChatGPT, Grok or Google), never a name the client sends. Each sign-in is a grant for that person, deactivating a person ends their connections, apps that never had a grant are purged after 30 days, offline_access is advertised and accepted so clients keep renewing, and registration has a per-IP limit and a high-severity volume alert.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    Users connect an AI client by pasting the MCP address and signing in, with no client ID or secret to manage. Per-person grants keep two people who connect the same app separate, and the redirect rules keep open registration from becoming an open redirector.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Rejecting clients that ask for secrets or extra grant types (they are safely downgraded and logged), accepting wildcard redirects, or trusting the client's own name and logo. Registration ships behind a per-brand flag.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 5: files from chats">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-05</span>
+                <span class="arch-block__name">files-from-chats-native-attachments-and-an-in-chat-box</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Native ChatGPT attachments hand a temporary download link and file id to the tool; the backend downloads, scans and stores the file, and the tool attaches it by file id. Large files are answered with a 202 and stored in the background, so the model can finish in a second call. For Claude and Grok, an in-chat upload box (an MCP App) lets the user choose a file; the frame gets a short-lived sealed upload token, uploads through PUT /mcp/uploads, and reports only the resulting fileId to the chat.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    No bytes pass through the model or the MCP server's JSON tools. The same ingestion, checks, virus scan and tenant isolation protect every route. A 94 MB PDF now attaches in two calls; before, it timed out at 20 s and anything over about 45 MB failed.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Base64 file contents in a tool input, long signed URLs in the model's context, or raising a timeout instead of moving large-file storage behind the answer. Grok web puts the box's chat message in as a draft, so the box tells the user to press Enter; Gemini web did not render the box and gets a text fallback.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 6: performance">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-06</span>
+                <span class="arch-block__name">performance-profile-then-cut-the-expensive-paths</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Profile the backend before changing it. Add exact caseNumber/externalId lookup to every partner case list, a short list-row view, and one fixed page order (createdAt, then id). The MCP server uses the exact lookup and the short rows; the CPU profile showed Prisma assembling about 14 related tables for every listed case was 42% of the work.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    Staging's single backend process held about 1,100&#8211;1,200 MCP calls a minute against a 2,000 target. The exact lookup finds the oldest case in a 3,237-case firm in one call (about 10 ms and 1.2 KB, against up to five 200-case pages); short rows take a 200-case page from 33 SQL queries and 216 KB to 6 and 55 KB (36 &#8594; 11 ms), and page walks no longer repeat or skip cases (2&#8211;5 of each before, 0 after).
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Guessing the bottleneck, or changing list shape without measuring. The backend suite, query plans and real staging data held the change to additive fields and one index built concurrently.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 7: shorter tool text">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-07</span>
+                <span class="arch-block__name">shorter-tool-text-without-losing-guardrails</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    Cut the text an agent reads in tools/list by 50%, from 65,637 to 32,583 characters, while keeping every guardrail: billing facts, required requestor, search criteria, preview-then-confirmation, never writing the user's reason, and the research-report warning. Details moved to places the agent sees only when they apply (error next steps, output field descriptions, server instructions).
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    An 18-task agent evaluation held at 18/18 dev and held-out tasks after the cut; removing field examples entirely dropped a held-out task to 16/18 and 4 tool errors, so examples and formats stayed. One follow-up sentence for the web due-diligence tool took a failing task from 0/2 to 2/2.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Cutting field examples to reach the absolute floor, or hiding guardrails to save tokens. Descriptions were tested against real agent runs rather than edited by feel.
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="arch-block" role="listitem" aria-label="Architecture decision 8: hosting">
+              <div class="arch-block__header">
+                <span class="arch-block__num">arch-08</span>
+                <span class="arch-block__name">terraform-and-a-single-container-from-qa-to-production</span>
+              </div>
+              <div class="arch-rows">
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--decision">Decision</span>
+                  <span class="arch-row__val">
+                    One container image for QA, staging and production, defined in Terraform and applied by the pipeline. Every PR gets a read-only plan; production is a manual run from main. The service runs on ECS Fargate behind an HTTPS load balancer with a fixed outbound address, CPU autoscaling, load-balancer alarms (5xx, p95 latency, unhealthy hosts) and rolling deploys with automatic rollback.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--why">Why</span>
+                  <span class="arch-row__val is-why">
+                    Same image and same configuration shape in every environment, no long-lived AWS keys (OIDC login to the deploy role), and a production change only when a person starts it. The image is non-root with a pinned base and immutable tags; QA scales to zero outside working hours.
+                  </span>
+                </div>
+                <div class="arch-row">
+                  <span class="arch-row__key arch-row__key--rejected">Rejected</span>
+                  <span class="arch-row__val is-rejected">
+                    Console changes or a push-to-production deploy. The service went live in production on 7 Dec 2026 after the production secrets and task count were checked and the alarms were routed to the production alert topic.
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── how it was proven ────────────────────────────────────── -->
+      <section class="cs-s" aria-labelledby="s-proof">
+        <div class="container">
+          <p class="cs-s__kicker">How It Was Proven</p>
+          <h2 class="cs-s__heading" id="s-proof">
+            Tested the way an<br />agent uses it.
+          </h2>
+          <div class="cs-s__body">
+            <p>
+              Every change went through unit and integration tests on real
+              Postgres; the backend suite passed 2,000+ tests, and the MCP
+              server added tests for every tool, error mapping, auth path,
+              redaction, retry rule and client view. Output was checked for
+              text-only and structured-only clients so a value one client hides
+              still reaches the other.
+            </p>
+            <p>
+              Beyond the test suite: MCP Inspector in Chrome in both protocol
+              versions, recorded Claude Code sessions choosing tools from
+              plain-language requests, and real QA runs in each AI client.
+              Those runs caught things unit tests could not: an agent that
+              silently declined a confirmation form, an agent that invented a
+              reason under pressure, a client that showed only part of a tool
+              result, and the order in which different hosts post an upload
+              message to the chat. A QA run of registration connected Claude,
+              ChatGPT, Gemini and Grok and renewed sessions after the access
+              token expired.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── outcome ──────────────────────────────────────────────── -->
+      <section class="cs-s cs-band--alt" aria-labelledby="s-outcome">
+        <div class="container">
+          <p class="cs-s__kicker">Outcome</p>
+          <h2 class="cs-s__heading" id="s-outcome">
+            In production,<br />with the guardrails on.
+          </h2>
+
+          <div class="shipped-groups">
+            <div class="shipped-group">
+              <p class="shipped-group__heading">Identity &amp; access</p>
+              <ul class="shipped-list" aria-label="Identity and access outcomes">
+                <li class="shipped-item">
+                  <p class="shipped-item__name">OAuth 2.0 across four brands</p>
+                  <p class="shipped-item__desc">
+                    Brand-bound issuers and tokens, consent with per-permission checkboxes, introspection, token exchange, refresh rotation and a kill-switch runbook, moved onto a certified library with 0 patches and the same public URLs.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Registration by address</p>
+                  <p class="shipped-item__desc">
+                    Claude, ChatGPT, Gemini and Grok register themselves and sign in by pasting the MCP address. Public clients only, exact redirect list plus strict per-connector patterns, labels by redirect host, one grant per person, 30-day purge and offline_access renewal.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Short-lived API access</p>
+                  <p class="shipped-item__desc">
+                    Each tool call introspects the caller's token and exchanges it for a 5-minute API token reused for at most 4 minutes; a disconnect or kill switch takes effect in about 20 seconds.
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="shipped-group">
+              <p class="shipped-group__heading">MCP server</p>
+              <ul class="shipped-list" aria-label="MCP server outcomes">
+                <li class="shipped-item">
+                  <p class="shipped-item__name">22 tools, one deployment</p>
+                  <p class="shipped-item__desc">
+                    Read, submit, edit, attach, answer information requests, cancel, dispute and re-open cases across both protocol generations; 21 tools visible to the model, with the upload box adding a resource capability.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Safety built in</p>
+                  <p class="shipped-item__desc">
+                    Preview-then-confirmation for staff-reviewed requests, read-before-write checks, honest refusals, person-typed text as labelled data, and SSN/ITIN and date of birth masked everywhere.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Files from chats</p>
+                  <p class="shipped-item__desc">
+                    Native ChatGPT attachments up to 94 MB in two calls (previously timed out at 20 s) and an in-chat upload box for Claude and Grok, with no file bytes passing through the model or tool JSON.
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="shipped-group">
+              <p class="shipped-group__heading">Performance &amp; operations</p>
+              <ul class="shipped-list" aria-label="Performance and operations outcomes">
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Faster case reads</p>
+                  <p class="shipped-item__desc">
+                    Exact lookup finds even the oldest case in one call; short rows cut a 200-case page from 33 queries and 216 KB to 6 and 55 KB; fixed page order removes the 2&#8211;5 repeated or skipped cases in a 3,237-case walk.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">50% less tool text</p>
+                  <p class="shipped-item__desc">
+                    Model-visible tools/list text cut from 65,637 to 32,583 characters while holding 18/18 agent evaluation tasks and keeping every guardrail.
+                  </p>
+                </li>
+                <li class="shipped-item">
+                  <p class="shipped-item__name">Live in production</p>
+                  <p class="shipped-item__desc">
+                    One Terraform-managed service per environment, production deployed manually on 7 Dec 2026 behind a load balancer with alarms, autoscaling and automatic rollback.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── next / lessons ───────────────────────────────────────── -->
+      <section class="cs-s" aria-labelledby="s-next">
+        <div class="container">
+          <p class="cs-s__kicker">What I&#8217;d Do Next</p>
+          <h2 class="cs-s__heading" id="s-next">
+            Registration, phase two:<br />less pasting.
+          </h2>
+          <div class="cs-s__body">
+            <p>
+              The next step for registration is Client ID Metadata Documents
+              (CIMD), so a client can point at a verified metadata document
+              instead of registering a new client on each connection. The
+              bigger lesson from the build is to test each piece inside the
+              real clients: host differences in upload messages and the way a
+              model retries a slow file surfaced only there, not in unit tests.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA ──────────────────────────────────────────────────── -->
+      <section class="cs-cta" aria-labelledby="s-cta">
+        <div class="container">
+          <h2 class="cs-cta__statement" id="s-cta">
+            Have a platform worth<br />connecting?
+          </h2>
+          <div class="cs-cta__links">
+            <a class="cs-cta__link is-primary" href="/contact.html">Get in touch</a>
+            <a class="cs-cta__link" href="/projects.html">See all projects</a>
+            <a class="cs-cta__link" href="whats-next-please.html">WhatsNextPlease &#8594;</a>
+            <a class="cs-cta__link" href="hcc.html">HCC CRM &#8594;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer__line">Building production software from Islamabad.</p>
+        <nav class="footer__nav" aria-label="Footer links">
+          <a href="mailto:sibteali786@gmail.com">Email</a>
+          <a
+            href="https://github.com/sibteali786"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.boot.dev/u/sibteali"
+            target="_blank"
+            rel="noopener noreferrer"
+            >boot.dev</a
+          >
+          <a
+            href="https://www.linkedin.com/in/syed-sibteali-baqar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <span class="footer__copy">&#169; 2026</span>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="../nav.js"></script>
+  </body>
+</html>

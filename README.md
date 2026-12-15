@@ -42,6 +42,11 @@ portfolio/
 
 ## 🎯 Featured Projects
 
+### [AI Connector (MCP + OAuth 2.0)](./projects/coastal-mcp.html)
+Multi-brand MCP server with OAuth 2.0 and Dynamic Client Registration
+- **Tech:** Node.js, Express, Prisma, PostgreSQL, oidc-provider, MCP SDK, AWS ECS/Fargate, Terraform
+- **Features:** AI clients connect by pasting the address; brand-bound OAuth tokens, token exchange, files from chats, safety guardrails
+
 ### [Zen Browser Contributions](./projects/zen.html)
 Open-source UI contributions to modern browser development
 - **Tech:** JavaScript, Systems Programming

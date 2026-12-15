@@ -4,7 +4,7 @@
   <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, real-time tools, and open-source contributions.">
+  <meta name="description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, an AI connector with MCP and OAuth 2.0, real-time tools, and open-source contributions.">
   <title>Projects | Syed Sibt-e-Ali Baqar</title>
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -24,12 +24,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Syed Sibt-e-Ali Baqar">
   <meta property="og:title" content="Projects | Syed Sibt-e-Ali Baqar">
-  <meta property="og:description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, real-time tools, and open-source contributions.">
+  <meta property="og:description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, an AI connector with MCP and OAuth 2.0, real-time tools, and open-source contributions.">
   <meta property="og:url" content="https://sibteali-portfolio.vercel.app/projects">
   <meta property="og:image" content="https://sibteali-portfolio.vercel.app/images/asia-builders.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Syed Sibt-e-Ali Baqar">
-  <meta name="twitter:description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, real-time tools, and open-source contributions.">
+  <meta name="twitter:description" content="Projects by Syed Sibt-e-Ali Baqar: production ERP systems, multi-tenant platforms, an AI connector with MCP and OAuth 2.0, real-time tools, and open-source contributions.">
   <meta name="twitter:image" content="https://sibteali-portfolio.vercel.app/images/asia-builders.png">
 </head>
 <body>
@@ -69,12 +69,98 @@
     <section class="projects-header">
       <div class="container">
         <h1 class="projects-header__title">Projects</h1>
-        <span class="projects-header__count">7 total &#183; 2 featured &#183; 2 OSS</span>
+        <span class="projects-header__count">8 total &#183; 3 featured &#183; 2 OSS</span>
       </div>
     </section>
 
     <!-- ── featured projects ────────────────────────────────────── -->
     <div class="featured-section" aria-label="Featured projects">
+
+      <!-- AI Connector (MCP + OAuth 2.0), content left, diagram right -->
+      <article class="project-featured" aria-labelledby="pf-mcp-title">
+        <div class="project-featured__inner">
+
+          <div class="project-featured__content">
+            <div class="project-featured__meta">
+              <span class="project-featured__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+              </span>
+              <span class="project-featured__no">Project 01</span>
+              <span class="project-featured__category">AI Integrations &#183; OAuth 2.0</span>
+            </div>
+            <div class="project-featured__label">
+              <span class="project-featured__stack">Node.js</span>
+              <span class="project-featured__stack">OAuth 2.0</span>
+              <span class="project-featured__stack">MCP</span>
+              <span class="project-featured__stack">AWS</span>
+              <span class="project-featured__year">Nov&#8211;Dec 2026</span>
+            </div>
+            <h2 class="project-featured__title" id="pf-mcp-title">AI Connector<br>(MCP + OAuth 2.0)</h2>
+            <p class="project-featured__impact">
+              Law firms can work with cases inside Claude, ChatGPT, Gemini and
+              Grok. A multi-brand MCP server with OAuth 2.0 and Dynamic Client
+              Registration lets AI clients connect by pasting a URL, while
+              short-lived exchanged tokens keep the partner API isolated.
+            </p>
+            <div class="project-featured__arch-lead">
+              <p class="project-featured__arch-item">One MCP server &#183; four brand hosts &#183; two protocol versions &#183; 22 tools (21 model-visible)</p>
+              <p class="project-featured__arch-item">OAuth 2.0 + Dynamic Client Registration &#183; 5-minute API tokens &#183; live in production 7 Dec 2026</p>
+            </div>
+            <details class="project-featured__details">
+              <summary>More on how it&#8217;s built</summary>
+              <div class="project-featured__arch">
+                <p class="project-featured__arch-item">Brand-bound OAuth tokens, PKCE, introspection and token exchange; the caller&#8217;s token never reaches the API</p>
+                <p class="project-featured__arch-item">Preview-then-confirm write tools, read-before-write checks and SSN/DOB masking everywhere</p>
+                <p class="project-featured__arch-item">Exact case lookup, short list rows and fixed page order; tool text agents read cut by 50%</p>
+              </div>
+            </details>
+            <div class="project-featured__actions">
+              <a class="project-featured__primary-link" href="projects/coastal-mcp.html">Read the case study &#8594;</a>
+            </div>
+          </div>
+
+          <figure class="project-featured__figure">
+            <a href="projects/coastal-mcp.html" class="project-featured__figure-link" aria-hidden="true" tabindex="-1">
+              <svg class="project-featured__img" viewBox="0 0 800 500" role="img" aria-label="AI clients connect to an OAuth 2.0 server and MCP server, which exchanges tokens for the partner API and data store.">
+                <rect width="800" height="500" fill="var(--color-paper-2)"/>
+                <defs>
+                  <marker id="pf-mcp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--color-ink-2)"/></marker>
+                </defs>
+                <text x="40" y="46" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--color-ink-3)">ONE ISSUER AND ONE MCP HOST PER BRAND</text>
+                <rect x="40" y="185" width="175" height="95" rx="10" fill="var(--color-paper)" stroke="var(--color-ink-2)" stroke-width="2"/>
+                <text x="127" y="225" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="var(--color-ink)">AI clients</text>
+                <text x="127" y="247" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">Claude &#183; ChatGPT</text>
+                <text x="127" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">Gemini &#183; Grok</text>
+                <rect x="285" y="75" width="210" height="125" rx="10" fill="var(--color-paper)" stroke="var(--color-accent)" stroke-width="2"/>
+                <text x="390" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="var(--color-ink)">OAuth 2.0 server</text>
+                <text x="390" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">consent &#183; PKCE &#183; tokens</text>
+                <text x="390" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">introspect &#183; exchange</text>
+                <text x="390" y="166" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">/oauth/register (DCR)</text>
+                <rect x="545" y="175" width="215" height="115" rx="10" fill="var(--color-paper)" stroke="var(--color-accent)" stroke-width="2"/>
+                <text x="652" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="var(--color-ink)">MCP server</text>
+                <text x="652" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">one deployment</text>
+                <text x="652" y="247" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">token check per request</text>
+                <text x="652" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">22 tools &#183; 2 protocol eras</text>
+                <rect x="285" y="355" width="475" height="95" rx="10" fill="var(--color-paper)" stroke="var(--color-ink-2)" stroke-width="2"/>
+                <text x="522" y="392" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="var(--color-ink)">Partner API /api/v1 &#183; PostgreSQL &#183; S3</text>
+                <text x="522" y="414" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">5-minute exchanged API tokens &#183; tenant isolation</text>
+                <text x="522" y="431" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-3)">cases &#183; files &#183; audit &#183; grants</text>
+                <path d="M 215 220 C 240 205, 258 160, 285 138" fill="none" stroke="var(--color-ink-2)" stroke-width="1.6" marker-end="url(#pf-mcp-arrow)"/>
+                <text x="225" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-2)">discovery</text>
+                <path d="M 285 115 C 258 95, 235 175, 215 204" fill="none" stroke="var(--color-ink-2)" stroke-width="1.6" marker-end="url(#pf-mcp-arrow)"/>
+                <path d="M 215 245 C 350 330, 465 310, 545 248" fill="none" stroke="var(--color-accent)" stroke-width="1.8" marker-end="url(#pf-mcp-arrow)"/>
+                <text x="380" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-2)">MCP call with bearer token</text>
+                <path d="M 545 215 C 520 210, 505 200, 495 185" fill="none" stroke="var(--color-ink-2)" stroke-width="1.6" marker-end="url(#pf-mcp-arrow)"/>
+                <path d="M 545 245 C 520 250, 508 238, 495 215" fill="none" stroke="var(--color-ink-2)" stroke-width="1.6"/>
+                <text x="515" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-2)">introspect</text>
+                <path d="M 652 290 L 652 355" fill="none" stroke="var(--color-accent)" stroke-width="1.8" marker-end="url(#pf-mcp-arrow)"/>
+                <text x="664" y="328" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-ink-2)">API token</text>
+              </svg>
+            </a>
+          </figure>
+
+        </div>
+      </article>
 
       <!-- Asia Builders ERP, content left, image right -->
       <article class="project-featured" aria-labelledby="pf-asia-title">
@@ -85,7 +171,7 @@
               <span class="project-featured__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               </span>
-              <span class="project-featured__no">Project 01</span>
+              <span class="project-featured__no">Project 02</span>
               <span class="project-featured__category">Full-Stack ERP &#183; Construction Ops</span>
             </div>
             <div class="project-featured__label">
@@ -161,7 +247,7 @@
               <span class="project-featured__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="10" rx="1"/></svg>
               </span>
-              <span class="project-featured__no">Project 02</span>
+              <span class="project-featured__no">Project 03</span>
               <span class="project-featured__category">Task Management Platform</span>
             </div>
             <div class="project-featured__label">
@@ -216,7 +302,7 @@
               </span>
               <div class="project-supporting__head-text">
                 <div class="project-supporting__head">
-                  <span class="project-supporting__no">Project 03</span>
+                  <span class="project-supporting__no">Project 04</span>
                   <span class="project-supporting__category">Real-Time Messaging</span>
                   <span class="project-supporting__badge">2024</span>
                 </div>
@@ -249,7 +335,7 @@
               </span>
               <div class="project-supporting__head-text">
                 <div class="project-supporting__head">
-                  <span class="project-supporting__no">Project 04</span>
+                  <span class="project-supporting__no">Project 05</span>
                   <span class="project-supporting__category">Systems Programming</span>
                   <span class="project-supporting__badge">2024</span>
                 </div>
@@ -280,7 +366,7 @@
               </span>
               <div class="project-supporting__head-text">
                 <div class="project-supporting__head">
-                  <span class="project-supporting__no">Project 05</span>
+                  <span class="project-supporting__no">Project 06</span>
                   <span class="project-supporting__category">Personal PWA</span>
                   <span class="project-supporting__badge">In progress</span>
                 </div>
@@ -318,7 +404,7 @@
               </span>
               <div class="project-supporting__head-text">
                 <div class="project-supporting__head">
-                  <span class="project-supporting__no">Project 06</span>
+                  <span class="project-supporting__no">Project 07</span>
                   <span class="project-supporting__category">Backend Automation &#183; Client Work</span>
                   <span class="project-supporting__badge">2024</span>
                 </div>
@@ -352,7 +438,7 @@
               </span>
               <div class="project-supporting__head-text">
                 <div class="project-supporting__head">
-                  <span class="project-supporting__no">Project 07</span>
+                  <span class="project-supporting__no">Project 08</span>
                   <span class="project-supporting__category">Identity &amp; Auth &#183; Client Work</span>
                   <span class="project-supporting__badge">2024</span>
                 </div>

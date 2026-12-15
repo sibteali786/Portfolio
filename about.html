@@ -4,7 +4,7 @@
   <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Syed Sibt-e-Ali Baqar: Lead engineer based in Islamabad with experience in production systems, multi-tenant platforms, and mobile development.">
+  <meta name="description" content="About Syed Sibt-e-Ali Baqar: Senior software engineer based in Islamabad with experience in production systems, OAuth and AI integrations (MCP), multi-tenant platforms, and mobile development.">
   <title>About | Syed Sibt-e-Ali Baqar</title>
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -24,12 +24,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Syed Sibt-e-Ali Baqar">
   <meta property="og:title" content="About | Syed Sibt-e-Ali Baqar">
-  <meta property="og:description" content="About Syed Sibt-e-Ali Baqar: Lead engineer based in Islamabad with experience in production systems, multi-tenant platforms, and mobile development.">
+  <meta property="og:description" content="About Syed Sibt-e-Ali Baqar: Senior software engineer based in Islamabad with experience in production systems, OAuth and AI integrations (MCP), multi-tenant platforms, and mobile development.">
   <meta property="og:url" content="https://sibteali-portfolio.vercel.app/about">
   <meta property="og:image" content="https://sibteali-portfolio.vercel.app/images/asia-builders.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About | Syed Sibt-e-Ali Baqar">
-  <meta name="twitter:description" content="About Syed Sibt-e-Ali Baqar: Lead engineer based in Islamabad with experience in production systems, multi-tenant platforms, and mobile development.">
+  <meta name="twitter:description" content="About Syed Sibt-e-Ali Baqar: Senior software engineer based in Islamabad with experience in production systems, OAuth and AI integrations (MCP), multi-tenant platforms, and mobile development.">
   <meta name="twitter:image" content="https://sibteali-portfolio.vercel.app/images/asia-builders.png">
 </head>
 <body>
@@ -72,13 +72,13 @@
         <div class="aph__left">
           <p class="aph__label">About</p>
           <h1 class="aph__name" id="about-name">Syed Sibt-e-Ali<br>Baqar</h1>
-          <p class="aph__role">Lead engineer at Hill Country Coders &#183; Islamabad</p>
+          <p class="aph__role">Senior Software Engineer at Apex Research &#183; Islamabad</p>
         </div>
 
         <div class="aph__bio">
           <p class="aph__body">
             Computer Engineering graduate from NUST, Islamabad (2023).
-            Three years building production systems: a blockchain social platform,
+            Building production systems since 2022: a blockchain social platform,
             mobile apps for a US startup, and a full ERP for a construction company.
           </p>
           <p class="aph__body">
@@ -99,10 +99,30 @@
 
         <ol class="exp-list" reversed>
 
+          <!-- Senior Software Engineer, Apex Research -->
+          <li class="exp-item">
+            <div class="exp__meta">
+              <span class="exp__period">Oct 2026<br>Present</span>
+              <span class="exp__company">Apex Research</span>
+            </div>
+            <div class="exp__content">
+              <h3 class="exp__role">Senior Software Engineer</h3>
+              <ul class="exp__outcomes">
+                <li>Built a multi-brand <strong>OAuth 2.0 authorization server</strong> (consent, tokens, refresh, revocation, introspection, token exchange) and moved it onto a certified library behind the same public URLs, so partner apps connect without sharing API keys.</li>
+                <li>Shipped the <strong>MCP server</strong> that lets Claude, ChatGPT, Gemini and Grok file, look up, edit, cancel, dispute and re-open cases: two protocol versions, one deployment for every brand, <span class="exp__metric">live in production</span>.</li>
+                <li>Added <strong>Dynamic Client Registration (RFC 7591)</strong>: users connect an AI client by pasting the MCP address and signing in, with no client ID or secret. Trusted redirects, public clients only, one grant per person, automatic cleanup and volume alerts.</li>
+                <li>Brought file uploads into AI chats: native ChatGPT attachments (a <span class="exp__metric">94 MB PDF</span> that used to time out now goes through) and an in-chat upload box for Claude and Grok.</li>
+                <li>Introduced the first backend test suite and CI on every PR: <span class="exp__metric">35 &#8594; 2,000+ tests</span>, integration tests on real Postgres.</li>
+                <li>Made deploys safe and fast: health checks with automatic rollback, <span class="exp__metric">zero-downtime</span> blue/green releases, a QA deploy cut from 9.6 to 5.5 min and an image from 1.4 GB to 284 MB.</li>
+                <li>Closed infrastructure and access gaps: uptime alerts and CloudWatch alarms, Terraform for the MCP service on AWS, staff-only routes fenced off from client API keys, servers moved from a shared IAM key to instance roles, and sensitive personal data masked in logs.</li>
+              </ul>
+            </div>
+          </li>
+
           <!-- Lead Engineer, Hill Country Coders -->
           <li class="exp-item">
             <div class="exp__meta">
-              <span class="exp__period">Sep 2024<br>Present</span>
+              <span class="exp__period">Sep 2024<br>Sep 2026</span>
               <span class="exp__company">Hill Country Coders</span>
             </div>
             <div class="exp__content">

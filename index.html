@@ -117,9 +117,9 @@
             </h1>
             <p class="hero__byline hero__reveal">Syed Sibt-e-Ali Baqar</p>
             <p class="hero__desc hero__reveal">
-              Three years building web platforms and ERPs for startups,
-              agencies, and construction companies, the kind of software
-              a business ends up actually running on, not the kind that gets
+              Building web platforms and ERPs for startups, agencies, and
+              construction companies since 2022, the kind of software a
+              business ends up actually running on, not the kind that gets
               replaced in six months.
             </p>
             <div class="hero__actions hero__reveal">
@@ -142,7 +142,7 @@
           <aside class="hero__side" aria-label="Stack and availability">
             <p class="hero__side-label">Currently</p>
             <p class="hero__side-body">
-              Leading engineering at Hill Country Coders, open to freelance and
+              Senior Software Engineer at Apex Research, open to freelance and
               contract work on the side.
             </p>
             <p class="hero__side-label">Stack</p>
@@ -196,7 +196,69 @@
 
           <!-- full-width featured blocks + a 2-up grid of lighter cards -->
           <div class="work__list">
-            <!-- Asia Builders ERP, primary featured -->
+            <!-- AI Connector, primary featured -->
+            <article class="proj proj--featured">
+              <div class="proj__head">
+                <span class="proj__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                </span>
+                <div class="proj__head-text">
+                  <div class="proj__meta">
+                    <span class="proj__no">Project 01</span>
+                    <span class="proj__category">AI Integrations &#183; OAuth 2.0</span>
+                  </div>
+                  <h3 class="proj__title">AI Connector (MCP + OAuth 2.0)</h3>
+                </div>
+              </div>
+              <p class="proj__role">Senior Software Engineer &#183; Apex Research</p>
+              <p class="proj__impact">
+                Law firms can work with cases inside Claude, ChatGPT, Gemini
+                and Grok. A multi-brand MCP server with OAuth 2.0 and Dynamic
+                Client Registration lets AI clients connect by pasting a URL,
+                while short-lived exchanged tokens keep the partner API
+                isolated.
+              </p>
+              <div class="proj__arch-lead">
+                <p class="proj__arch-item">
+                  One MCP server &#183; four brand hosts &#183; two protocol
+                  versions &#183; 22 tools (21 model-visible)
+                </p>
+                <p class="proj__arch-item">
+                  OAuth 2.0 + Dynamic Client Registration &#183; 5-minute API
+                  tokens &#183; live in production 7 Dec 2026
+                </p>
+              </div>
+              <details class="proj__details">
+                <summary>More on how it&#8217;s built</summary>
+                <div class="proj__arch">
+                  <p class="proj__arch-item">
+                    Brand-bound OAuth tokens, PKCE, introspection and token
+                    exchange; the caller&#8217;s token never reaches the API
+                  </p>
+                  <p class="proj__arch-item">
+                    Preview-then-confirm write tools, read-before-write checks
+                    and SSN/DOB masking everywhere
+                  </p>
+                  <p class="proj__arch-item">
+                    Exact case lookup, short list rows and fixed page order;
+                    tool text agents read cut by 50%
+                  </p>
+                </div>
+              </details>
+              <ul class="proj__tags" aria-label="Tech stack">
+                <li>Node.js</li>
+                <li>OAuth 2.0</li>
+                <li>MCP</li>
+                <li>AWS</li>
+              </ul>
+              <div class="proj__footer">
+                <a class="proj__cta" href="projects/coastal-mcp.html"
+                  >Read the case study &#8594;</a
+                >
+              </div>
+            </article>
+
+            <!-- Asia Builders ERP, secondary featured -->
             <article class="proj proj--featured">
               <div class="proj__head">
                 <span class="proj__icon" aria-hidden="true">
@@ -204,7 +266,7 @@
                 </span>
                 <div class="proj__head-text">
                   <div class="proj__meta">
-                    <span class="proj__no">Project 01</span>
+                    <span class="proj__no">Project 02</span>
                     <span class="proj__category">Full-Stack ERP &#183; Construction Ops</span>
                   </div>
                   <h3 class="proj__title">Asia Builders ERP</h3>
@@ -273,7 +335,7 @@
               </div>
             </article>
 
-            <!-- WhatsNextPlease, secondary featured -->
+            <!-- WhatsNextPlease, third featured -->
             <article class="proj proj--featured">
               <div class="proj__head">
                 <span class="proj__icon" aria-hidden="true">
@@ -281,7 +343,7 @@
                 </span>
                 <div class="proj__head-text">
                   <div class="proj__meta">
-                    <span class="proj__no">Project 02</span>
+                    <span class="proj__no">Project 03</span>
                     <span class="proj__category">Task Management Platform</span>
                   </div>
                   <h3 class="proj__title">WhatsNextPlease</h3>
@@ -340,7 +402,7 @@
                   </span>
                   <div class="proj__head-text">
                     <div class="proj__meta">
-                      <span class="proj__no">Project 03</span>
+                      <span class="proj__no">Project 04</span>
                       <span class="proj__category">Real-Time Messaging</span>
                     </div>
                     <h3 class="proj__title">Real-Time Chat</h3>
@@ -379,7 +441,7 @@
                   </span>
                   <div class="proj__head-text">
                     <div class="proj__meta">
-                      <span class="proj__no">Project 04</span>
+                      <span class="proj__no">Project 05</span>
                       <span class="proj__category">Systems Programming</span>
                     </div>
                     <h3 class="proj__title">Huffman Compressor</h3>
@@ -417,7 +479,7 @@
                   </span>
                   <div class="proj__head-text">
                     <div class="proj__meta">
-                      <span class="proj__no">Project 05</span>
+                      <span class="proj__no">Project 06</span>
                       <span class="proj__category">Personal PWA &#183; In Progress</span>
                     </div>
                     <h3 class="proj__title">Wafa</h3>
@@ -455,7 +517,7 @@
                   </span>
                   <div class="proj__head-text">
                     <div class="proj__meta">
-                      <span class="proj__no">Project 06</span>
+                      <span class="proj__no">Project 07</span>
                       <span class="proj__category">Open Source Contributions</span>
                     </div>
                     <h3 class="proj__title">Open Source</h3>
@@ -653,9 +715,9 @@
             <div class="about__bio">
               <p class="about__body">
                 Computer Engineering graduate from NUST, Islamabad (2023).
-                Started writing production code in 2021: blockchain
-                social platforms, then mobile development at Ensemble UI, now
-                leading engineering at Hill Country Coders.
+                Started writing production code in 2021: blockchain social
+                platforms, then mobile development at Ensemble UI, now a
+                Senior Software Engineer at Apex Research.
               </p>
               <p class="about__body">
                 Two competition results worth mentioning: Winner &#8211;
@@ -703,7 +765,7 @@
                 <div class="about__dl-row">
                   <dt class="about__dt">Current</dt>
                   <dd class="about__dd">
-                    Lead Engineer &#183; Hill Country Coders
+                    Senior Software Engineer &#183; Apex Research
                   </dd>
                 </div>
                 <div class="about__dl-row">
